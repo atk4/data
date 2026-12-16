@@ -46,6 +46,7 @@ class CreateMathFunctionsMiddleware implements Middleware
             try {
                 $connection = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
                 $res = $connection->executeQuery('select percentile_cont(v, 0.2) from (select 1 v union select 3)')->fetchNumeric();
+                var_dump($res[0]);
                 assert((float) $res[0] === 1.4);
                 self::$nativePercentileSupport = true;
             } catch (DriverException $e) {
