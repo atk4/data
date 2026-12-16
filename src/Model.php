@@ -1992,7 +1992,7 @@ class Model implements \IteratorAggregate
     /**
      * Add expression field which will calculate its value by using callback.
      *
-     * @param array{expr: \Closure<T of self>(T): mixed, ...<mixed>} $seed
+     * @param array{expr: \Closure(static): mixed, ...<mixed>} $seed
      *
      * @return CallbackField
      */
