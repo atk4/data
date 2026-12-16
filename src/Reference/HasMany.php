@@ -170,8 +170,8 @@ class HasMany extends Reference
     /**
      * Adds multiple fields.
      *
-     * @param array<string, array<mixed>>|array<int, string> $fields
-     * @param array<mixed>                                   $defaults
+     * @param array<K of int|string, (K is int ? string : array<mixed>)> $fields
+     * @param array<mixed> $defaults
      *
      * @return $this
      */

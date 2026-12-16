@@ -115,8 +115,8 @@ class HasOneSql extends HasOne
      * ['full_name' => 'name', 'day_of_birth' => ['dob', 'type' => 'date']] - use alias and options
      * [['dob', 'type' => 'date']]  - use options
      *
-     * @param array<string, array<mixed>>|array<int, string> $fields
-     * @param array<string, mixed>                           $defaults
+     * @param array<K of int|string, (K is int ? string : array<mixed>)> $fields
+     * @param array<string, mixed> $defaults
      *
      * @return $this
      */

@@ -896,7 +896,7 @@ abstract class Query extends Expression
         }
 
         if (is_array($order)) {
-            if ($direction !== null) {
+            if ($direction !== null) { // @phpstan-ignore notIdentical.alwaysFalse
                 throw new Exception('If first argument is array, second argument must not be used');
             }
 

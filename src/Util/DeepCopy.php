@@ -97,7 +97,7 @@ class DeepCopy
     /**
      * Set references to copy.
      *
-     * @param array<int, string>|array<string, array<mixed>> $references
+     * @param array<K of int|string, (K is int ? string : array<mixed>)> $references
      *
      * @return $this
      */

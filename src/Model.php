@@ -564,8 +564,8 @@ class Model implements \IteratorAggregate
     /**
      * Adds multiple fields into model.
      *
-     * @param array<string, array<mixed>|object>|array<int, string> $fields
-     * @param array<mixed>                                          $seed
+     * @param array<K of int|string, (K is int ? string : array<mixed>|object)> $fields
+     * @param array<mixed> $seed
      *
      * @return $this
      */
@@ -1048,8 +1048,8 @@ class Model implements \IteratorAggregate
     /**
      * Set order for model records. Multiple calls are allowed.
      *
-     * @param string|array<int, string|array{string, 1?: 'asc'|'desc'}>|array<string, 'asc'|'desc'> $field
-     * @param ($field is array ? never : 'asc'|'desc')                                              $direction
+     * @param string|array<K of int|string, (K is string ? 'asc'|'desc' : string|array{string, 1?: 'asc'|'desc'})> $field
+     * @param ($field is array ? never : 'asc'|'desc') $direction
      *
      * @return $this
      */
@@ -1069,7 +1069,7 @@ class Model implements \IteratorAggregate
                 if (is_int($k)) {
                     if (is_array($v)) {
                         // format [field, direction]
-                        assert(array_keys($v) === [0] || array_keys($v) === [0, 1]); // @phpstan-ignore function.alreadyNarrowedType, identical.alwaysTrue, booleanOr.alwaysTrue
+                        assert(array_keys($v) === [0] || array_keys($v) === [0, 1]);
                         assert(!is_array($v[0])); // @phpstan-ignore function.alreadyNarrowedType, function.impossibleType
                         $this->setOrder(...$v);
                     } else {
@@ -1992,7 +1992,7 @@ class Model implements \IteratorAggregate
     /**
      * Add expression field which will calculate its value by using callback.
      *
-     * @param array{expr: \Closure<T of self>(T): mixed, ...<mixed>} $seed
+     * @param array{expr: \Closure(static): mixed, ...<mixed>} $seed
      *
      * @return CallbackField
      */

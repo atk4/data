@@ -272,7 +272,7 @@ class ReferenceTest extends TestCase
                 parent::init();
 
                 $i = ++self::$c;
-                self::$userModelClass::$logs[] = '> ' . $this->table . ' ' . $i;
+                self::$userModelClass::$logs[] = '> ' . $this->table . ' ' . $i; // @phpstan-ignore staticProperty.notFound
 
                 $this->addField('name');
 

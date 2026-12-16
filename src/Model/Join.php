@@ -350,8 +350,8 @@ abstract class Join
     /**
      * Adds multiple fields.
      *
-     * @param array<string, array<mixed>>|array<int, string> $fields
-     * @param array<mixed>                                   $seed
+     * @param array<K of int|string, (K is int ? string : array<mixed>)> $fields
+     * @param array<mixed> $seed
      *
      * @return $this
      */
