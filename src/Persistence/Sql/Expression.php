@@ -186,7 +186,7 @@ abstract class Expression implements Expressionable, \ArrayAccess
                     return $expr;
             }
 
-            throw (new Exception('Unexpected escape mode')) // @phpstan-ignore deadCode.unreachable
+            throw (new Exception('Unexpected escape mode'))
                 ->addMoreInfo('escapeMode', $escapeMode);
         }
 

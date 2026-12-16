@@ -207,7 +207,7 @@ class WeakAnalysingMap
 
         foreach ($this->keyByIndexByHash[$hash] ?? [] as $index => $k) {
             if ($this->unboxValue($k->get()) === $key) {
-                $value = $this->unboxValue($this->valueWithOwnerCountByIndex[$index][0]->get()); // https://github.com/phpstan/phpstan/issues/15431 @phpstan-ignore argument.templateType
+                $value = $this->unboxValue($this->valueWithOwnerCountByIndex[$index][0]->get());
 
                 $this->addKeyOwner($owner, $hash, $index);
 
