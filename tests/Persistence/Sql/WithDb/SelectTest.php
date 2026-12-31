@@ -395,7 +395,7 @@ class SelectTest extends TestCase
         }
 
         // https://github.com/php/php-src/issues/25021
-        if ($this->getDatabasePlatform() instanceof SQLitePlatform && !CreateMathFunctionsMiddleware::nativeMathSupport() && $base >= (2 ** 31)) {
+        if ($this->getDatabasePlatform() instanceof SQLitePlatform && \PHP_VERSION_ID < 8_04_00 && !CreateMathFunctionsMiddleware::nativeMathSupport() && $base >= (2 ** 31)) {
             $expected = 0;
         }
 
@@ -449,7 +449,7 @@ class SelectTest extends TestCase
         }
 
         // https://github.com/php/php-src/issues/25021
-        if ($this->getDatabasePlatform() instanceof SQLitePlatform && !CreateMathFunctionsMiddleware::nativeMathSupport() && $value >= (2 ** 31)) {
+        if ($this->getDatabasePlatform() instanceof SQLitePlatform && \PHP_VERSION_ID < 8_04_00 && !CreateMathFunctionsMiddleware::nativeMathSupport() && $value >= (2 ** 31)) {
             $expected = 0;
         }
 
