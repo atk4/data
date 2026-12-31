@@ -7,9 +7,9 @@ namespace Atk4\Data\Tests;
 use Atk4\Data\Model\AggregateModel;
 use Atk4\Data\Model\Scope;
 use Atk4\Data\Model\Scope\Condition;
+use Atk4\Data\Persistence\Sql\Mysql\Connection as MysqlConnection;
 use Atk4\Data\Schema\TestCase;
 use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
-use Doctrine\DBAL\Platforms\SQLServerPlatform;
 
 class ModelAggregateTest extends TestCase
 {
@@ -109,9 +109,9 @@ class ModelAggregateTest extends TestCase
         $aggregate = $this->createInvoiceAggregate();
         $aggregate->addField('client');
 
-        // TODO find a way how to support MySQL/MariaDB and MSSQL
-        // https://dbfiddle.uk/90lzz4Sv
-        $skipPercentileTest = $this->getDatabasePlatform() instanceof AbstractMySQLPlatform || $this->getDatabasePlatform() instanceof SQLServerPlatform;
+        $skipPercentileTest = $this->getDatabasePlatform() instanceof AbstractMySQLPlatform && (MysqlConnection::isServerMariaDb($this->getConnection())
+                ? version_compare($this->getConnection()->getServerVersion(), '10.6') < 0
+                : version_compare($this->getConnection()->getServerVersion(), '8.0') < 0);
 
         $aggregate->setGroupBy(['client_id'], [
             'c' => ['expr' => 'count([amount])', 'type' => 'integer'],
